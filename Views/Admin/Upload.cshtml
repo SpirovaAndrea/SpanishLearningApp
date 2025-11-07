@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Upload CSV";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Upload Quiz Questions (CSV)</h4>
+                </div>
+                <div class="card-body">
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["Error"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <div class="alert alert-info" role="alert">
+                        <h5>CSV Format Requirements:</h5>
+                        <ul>
+                            <li>Column 1: <strong>EnglishSentence</strong></li>
+                            <li>Column 2: <strong>SpanishSentence</strong></li>
+                            <li>Column 3: <strong>DifficultyLevel</strong> (optional: Beginner, Intermediate, Advanced)</li>
+                        </ul>
+                        <p class="mb-0">
+                            <a href="@Url.Action("ExportTemplate")" class="btn btn-sm btn-primary">
+                                Download Template CSV
+                            </a>
+                        </p>
+                    </div>
+
+                    <form asp-action="Upload" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label for="csvFile" class="form-label">Select CSV File</label>
+                            <input type="file"
+                                   class="form-control"
+                                   id="csvFile"
+                                   name="csvFile"
+                                   accept=".csv"
+                                   required>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                📤 Upload Questions
+                            </button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,94 @@
+﻿@model IEnumerable<SpanishLearningApp.Models.QuizQuestion>
+
+@{
+    ViewData["Title"] = "Admin - Manage Questions";
+}
+
+<div class="container mt-4">
+    <h2>Manage Quiz Questions</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="mb-3">
+        <a href="@Url.Action("Upload")" class="btn btn-primary">
+            📤 Upload CSV
+        </a>
+        <a href="@Url.Action("ExportTemplate")" class="btn btn-secondary">
+            📥 Download Template
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">All Questions (@Model.Count())</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>English</th>
+                            <th>Spanish</th>
+                            <th>Level</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var question in Model)
+                        {
+                            <tr class="@(question.IsActive ? "" : "table-secondary")">
+                                <td>@question.Id</td>
+                                <td>@question.EnglishSentence</td>
+                                <td>@question.SpanishSentence</td>
+                                <td><span class="badge bg-info">@question.DifficultyLevel</span></td>
+                                <td>
+                                    @if (question.IsActive)
+                                    {
+                                        <span class="badge bg-success">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Inactive</span>
+                                    }
+                                </td>
+                                <td>@question.CreatedAt.ToString("yyyy-MM-dd")</td>
+                                <td>
+                                    <form asp-action="ToggleActive" method="post" style="display: inline;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@question.Id" />
+                                        <button type="submit" class="btn btn-sm btn-warning">
+                                            @(question.IsActive ? "Deactivate" : "Activate")
+                                        </button>
+                                    </form>
+                                    <form asp-action="Delete" method="post" style="display: inline;"
+                                          onsubmit="return confirm('Are you sure you want to delete this question?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@question.Id" />
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

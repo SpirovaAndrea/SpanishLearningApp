@@ -1,0 +1,149 @@
+﻿@model SpanishLearningApp.Models.ViewModels.ProgressViewModel
+
+@{
+    ViewData["Title"] = "Your Progress";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Your Learning Progress</h3>
+                </div>
+
+                <div class="card-body">
+                    <!-- Pass/Fail Status -->
+                    <div class="text-center mb-4">
+                        @if (Model.HasPassed)
+                        {
+                            <div class="alert alert-success" role="alert">
+                                <h2>🎉 Congratulations!</h2>
+                                <h4>You have PASSED the level!</h4>
+                                <p class="mb-0">Completion: <strong>@Model.CompletionPercentage%</strong></p>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-info" role="alert">
+                                <h4>Keep Going! 💪</h4>
+                                <p class="mb-0">You need <strong>@Model.RemainingForPass more correct answers</strong> to pass!</p>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="mb-4">
+                        <h5>Completion Progress</h5>
+                        <div class="progress" style="height: 30px;">
+                            <div class="progress-bar @(Model.CompletionPercentage >= 50 ? "bg-success" : "bg-warning")"
+                                 role="progressbar"
+                                 style="width: @Model.CompletionPercentage%"
+                                 aria-valuenow="@Model.CompletionPercentage"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100">
+                                @Model.CompletionPercentage%
+                            </div>
+                        </div>
+                        <small class="text-muted">
+                            @if (Model.CompletionPercentage < 50)
+                            {
+                                <span>50% = 10 correct answers | 100% = 20 correct answers</span>
+                            }
+                            else if (Model.CompletionPercentage < 100)
+                            {
+                                <span>You're at 50%! Keep going to reach 100%!</span>
+                            }
+                            else
+                            {
+                                <span>Perfect! You've completed the level! ⭐</span>
+                            }
+                        </small>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title text-success">Correct Answers</h5>
+                                    <h2 class="display-4">@Model.CorrectAnswers</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title text-primary">Total Points</h5>
+                                    <h2 class="display-4">@Model.Points</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title text-info">Accuracy</h5>
+                                    <h2 class="display-4">@Model.AccuracyRate.ToString("F0")%</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Stats -->
+                    <div class="card bg-light mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Detailed Statistics</h5>
+                            <ul class="list-unstyled mb-0">
+                                <li><strong>Total Attempts:</strong> @Model.TotalAttempts</li>
+                                <li><strong>Correct Answers:</strong> @Model.CorrectAnswers</li>
+                                <li><strong>Incorrect Answers:</strong> @(Model.TotalAttempts - Model.CorrectAnswers)</li>
+                                <li>
+                                    <strong>Current Level Status:</strong>
+                                    @if (Model.HasPassed)
+                                    {
+                                        <span class="badge bg-success">PASSED ✓</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning">IN PROGRESS</span>
+                                    }
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Index", "Quiz")" class="btn btn-primary btn-lg">
+                            Start New Quiz
+                        </a>
+                        <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 15px;
+        }
+
+        .display-4 {
+            font-weight: bold;
+        }
+
+        .progress {
+            border-radius: 15px;
+        }
+
+        .progress-bar {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+    </style>
+}
